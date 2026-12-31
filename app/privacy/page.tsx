@@ -121,9 +121,9 @@ export default function PrivacyPage() {
                 described in section 4.
               </li>
               <li>
-                <strong>Google Reviews (Trustindex):</strong> Our reviews widget loads and displays
-                reviews from Google. Google&apos;s privacy policy governs any data collected through
-                that interaction.
+                <strong>Google Reviews:</strong> Our reviews section shows public reviews and
+                reviewer profile photos from Google. The photos load from Google&apos;s servers, and
+                Google&apos;s privacy policy governs any data collected through that interaction.
               </li>
               <li>
                 <strong>Website Analytics:</strong> We may use basic analytics tools (such as

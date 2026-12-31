@@ -5,7 +5,8 @@ import { SERVICES } from "@/lib/services";
 import { LOCATIONS } from "@/lib/locations";
 import { faqSchema } from "@/lib/schema";
 import ApplianceIcon from "@/components/ApplianceIcon";
-import TrustindexWidget from "@/components/TrustindexWidget";
+import GoogleReviews from "@/components/GoogleReviews";
+import { getReviewSummary } from "@/lib/reviews";
 import JobsMapSection from "@/components/JobsMapSection";
 import {
   Accordion,
@@ -87,7 +88,12 @@ const HOME_FAQS = [
   },
 ];
 
-export default function HomePage() {
+// Rebuild the page at most once an hour so the Google rating, review cards
+// and job map pick up the daily sync without a redeploy.
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const reviewSummary = await getReviewSummary();
   return (
     <>
       <script
@@ -112,8 +118,8 @@ export default function HomePage() {
                 </div>
                 <div className="inline-flex items-center gap-1.5 bg-white/5 border border-white/20 rounded-full px-4 py-1.5">
                   <span className="text-yellow-400 text-sm">★★★★★</span>
-                  <span className="text-white text-sm font-semibold">4.9</span>
-                  <span className="text-gray-400 text-sm">· 204+ Google Reviews</span>
+                  <span className="text-white text-sm font-semibold">{reviewSummary.rating.toFixed(1)}</span>
+                  <span className="text-gray-400 text-sm">· {reviewSummary.total_count}+ Google Reviews</span>
                 </div>
               </div>
 
@@ -216,7 +222,7 @@ export default function HomePage() {
           <p className="text-gray-500 mb-10">
             Trusted by homeowners across the Greater DMV area.
           </p>
-          <TrustindexWidget />
+          <GoogleReviews />
         </div>
       </section>
 
